@@ -2,11 +2,9 @@ fun main() {
 
     println("--- VETERINARIA 'PATITAS FELICES' ABRE ÁREA DE BAÑO (9:00 a.m. - 3:00 p.m.) ---\n")
 
-    // Empleados turno 1 (9am - 12pm)
     val emp1 = EmpleadoBanio("María", "Turno 1")
     val emp2 = EmpleadoBanio("José", "Turno 1")
 
-    // Empleados turno 2 (12pm - 3pm)
     val emp3 = EmpleadoBanio("Lucía", "Turno 2")
     val emp4 = EmpleadoBanio("Pedro", "Turno 2")
 
@@ -30,4 +28,20 @@ fun main() {
     hilo4.join()
 
     println("\n--- ÁREA DE BAÑO CIERRA (3:00 p.m.). TURNO FINALIZADO. ---")
+
+    println("\n--- ABRE ÁREA DE VETERINARIA (2:00 p.m. - 7:00 p.m.) ---\n")
+
+    val veterinario = Veterinario("Dr. García", "Turno Tarde")
+    val asistente = Asistente("Ana", "Turno Tarde")
+
+    val hiloVet = Thread(veterinario)
+    val hiloAsis = Thread(asistente)
+
+    hiloVet.start()
+    hiloAsis.start()
+
+    hiloVet.join()
+    hiloAsis.join()
+
+    println("\n--- ÁREA DE VETERINARIA CIERRA (7:00 p.m.). ---")
 }
